@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-cfg]').forEach(e=>{const v=CONFIG[e.dataset.cfg];if(v)e.textContent=v});if(CONFIG.conferidoEm)document.querySelectorAll('[data-real]').forEach(e=>e.textContent=e.dataset.real)

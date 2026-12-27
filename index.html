@@ -1,209 +1,31 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Qual Eu Levo? Moda e duelos</title>
-<meta name="claude:search" content="Protótipo de loja de moda fictícia com categorias, ofertas e um duelo animado entre produtos da mesma categoria. A pessoa toca no preferido e ele enfrenta o próximo até haver um campeão. Visual branco, preto e vinho.">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;900&display=swap" rel="stylesheet">
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--tx:#161616;--soft:#f3f2f2;--v:#8B1E4A;--on:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121212;--tx:#f2f2f2;--soft:#222;--v:#e27aa3;--on:#1d0a13}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121212;--tx:#f2f2f2;--soft:#222;--v:#e27aa3;--on:#1d0a13}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Figtree,system-ui,sans-serif}
-a{color:inherit;text-decoration:none}
-.top{background:var(--tx);color:var(--bg);text-align:center;padding:6px;font-size:13px}
-.w{max-width:1100px;margin:auto;padding:0 14px}
-header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:12px}
-.logo{font-weight:900;font-size:24px;letter-spacing:-1px}
-select{padding:8px;border-radius:6px;border:0;background:var(--soft);color:var(--tx);font:inherit}
-input{flex:1;min-width:150px;padding:10px 16px;border:0;border-radius:99px;background:var(--soft);color:var(--tx);font:inherit}
-nav{display:flex;gap:22px;overflow-x:auto;font-weight:600;padding-block:8px;white-space:nowrap}
-button{font:600 14px Figtree,sans-serif;cursor:pointer;border:0;border-radius:6px;padding:10px 14px;background:var(--tx);color:var(--bg)}
-.banner{position:relative;height:280px;overflow:hidden;background:var(--v);color:var(--on)}
-.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 7%;transition:transform .6s}
-.slide h1{font-size:clamp(30px,7vw,60px);line-height:1;margin:0 0 8px;font-weight:900;max-width:600px}
-h2{font-size:22px;margin:34px 0 14px}
-.cats{display:flex;gap:16px;overflow-x:auto;padding-bottom:6px}
-.cat{flex:0 0 84px;text-align:center;background:none;color:var(--tx);padding:0}
-.cat svg{width:84px;height:84px;border-radius:50%;background:var(--soft);padding:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px 12px}
-.p{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative}
-.p svg{width:100%;aspect-ratio:4/5;background:var(--soft);padding:14%;transition:transform .25s}
-.p:hover svg{transform:scale(1.03)}
-.tag{position:absolute;top:8px;left:8px;background:var(--v);color:var(--on);padding:2px 8px;font-weight:600;font-size:12px}
-s{opacity:.55}.price{font-weight:900;color:var(--v);font-size:17px}
-.arena{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:auto}
-.arena .p{animation:entra .5s}
-.arena svg{animation:flutua 3s ease-in-out infinite}
-@keyframes entra{from{opacity:0;transform:translateX(60px)}}
-@keyframes flutua{50%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:16px}
-.chips [aria-pressed=true]{background:var(--v);color:var(--on)}
-footer{background:var(--soft);margin-top:50px;padding:24px 14px;text-align:center;font-size:13px}
-[hidden]{display:none!important}
-.box,details{background:var(--soft);border-radius:8px;padding:14px}
-details{margin-bottom:8px}summary{font-weight:600;cursor:pointer}
-.banner{background:#e9e6e2;color:#161616}
-.slide h1{font-weight:600;letter-spacing:-.02em}
-.slide button{background:#161616;color:#fff}
-h2{font-weight:600;border-bottom:1px solid var(--soft);padding-bottom:8px}
-button{border-radius:2px}
-.cat{flex:0 0 auto;border:1px solid currentColor;padding:14px 22px}
-.foto{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--soft);font-size:12px;opacity:.8}
-.tag{background:#161616;color:#fff}
-.box,details{border-radius:2px;background:none;border:1px solid var(--soft)}
-input,select{border-radius:2px}
-.banner{background:#2b1a21;color:#fff;height:360px}
-.slide{background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.15)),var(--img) center/cover,linear-gradient(120deg,#3a1826,#8B1E4A)}
-.slide:nth-child(1){--img:url(banner1.jpg)}
-.slide:nth-child(2){--img:url(banner2.jpg)}
-.slide:nth-child(3){--img:url(banner3.jpg)}
-.slide button{background:#fff;color:#161616}
-header.w{padding-block:22px}
-nav.w{padding-block:16px;border-block:1px solid #8886;gap:28px}
-.banner{height:220px}
-.slide h1{font-size:clamp(24px,5vw,44px)}
-.busca2{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto 12px}
-.busca2 label{font-weight:600;min-width:0}
-.busca2 input{display:block;width:100%;min-width:0;margin-top:4px}
-@media(max-width:480px){.busca2{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="top">Loja de demonstração: produtos e preços fictícios</div>
-<header class="w"><a class="logo" href="#inicio">qual eu levo?</a><input id="busca" type="search" placeholder="Buscar vestido, tênis, bolsa..." aria-label="Buscar"><a href="#duelo"><button>Comparar 2 peças</button></a></header>
-<nav class="w" id="menu"></nav>
-<main>
-<section id="inicio">
-<div class="banner" id="banner"></div>
-<div class="w"><h2>Qual é a sua dúvida?</h2><div class="grid" id="duvidas"></div><div class="cats" id="cats" hidden></div>
-<h2 id="tit">Destaques</h2><div class="grid" id="lista"></div>
-<h2>Como funciona o duelo</h2><div class="grid"><div class="box"><b>1. Conte sua dúvida</b><br>Ocasião, conforto e quanto quer gastar.</div><div class="box"><b>2. Compare lado a lado</b><br>Veja informações e opinião sobre cada peça.</div><div class="box"><b>3. Escolha com calma</b><br>Volte atrás quando quiser.</div></div>
-<h2>Duelos prontos</h2><div class="grid"><button data-c="Sandálias" onclick="location.hash='duelo'">Qual sandália levar?</button><button data-c="Vestidos" onclick="location.hash='duelo'">Qual vestido levar?</button><button data-c="Bolsas" onclick="location.hash='duelo'">Qual bolsa levar?</button></div>
-<h2>Tire suas dúvidas</h2>
-<details><summary>Como medir o pé?</summary><p>Apoie o pé em uma folha, marque o calcanhar e o dedo mais longo e meça a distância. Meça os dois e use o maior na tabela da marca.</p></details>
-<details><summary>O que usar para trabalhar em pé?</summary><p>Salto baixo e largo, espaço para os dedos e sola que amorteça. Se a dor for frequente, procure um ortopedista.</p></details>
-<details><summary>Como escolher o tamanho da roupa?</summary><p>Meça busto, cintura e quadril e compare com a tabela de cada marca, porque os tamanhos variam.</p></details></div>
-</section>
-<section id="duelo" class="w" hidden><h2>Duelo de looks</h2><div class="busca2"><label>Produto 1<input id="q1" list="l1" placeholder="Digite ou escolha"></label><label>Produto 2<input id="q2" list="l2" placeholder="Digite ou escolha"></label></div><datalist id="l1"></datalist><datalist id="l2"></datalist><p id="aviso" aria-live="polite"></p><div class="chips" id="chips"></div><div class="chips"><select id="oc" aria-label="Ocasião"><option value="">Qualquer ocasião</option><option>festa</option><option>trabalho</option><option>passeio</option></select><select id="pri" aria-label="Prioridade"><option value="">Equilíbrio</option><option value="conf">Conforto primeiro</option><option value="preco">Economizar</option></select><select id="max" aria-label="Orçamento"><option value="999">Sem limite</option><option value="100">Até R$ 100</option><option value="150">Até R$ 150</option></select><select id="pe" aria-label="Formato do pé (calçados)"><option value="">Qualquer pé</option><option value="largo">Pé largo</option></select></div><p id="rodada" aria-live="polite"></p><div class="arena" id="arena"></div><div class="chips" id="acoes" style="justify-content:center;margin-top:16px"></div></section>
-<section id="pol" class="w" hidden></section>
-</main>
-<footer><p class="logo">qual eu levo?</p><p>Ajuda para escolher roupas e calçados antes de comprar.</p><p><a href="#inicio" data-f="">Destaques</a> · <a href="#duelo">Duelo</a></p><p><a href="#privacidade">Privacidade</a> · <a href="#cookies">Cookies</a> · <a href="#termos">Termos</a> · <a href="#afiliados">Afiliados</a> · <a href="#sobre">Sobre</a> · <a href="#contato">Contato</a> · <a href="#mapa">Mapa do site</a></p><p>Protótipo com produtos fictícios. No site final, os produtos viriam de marcas parceiras, com links de afiliado que podem gerar comissão.</p></footer>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compare3 — Compare produtos antes de comprar</title><meta name="description" content="Compare preço e características antes de comprar. Ofertas com data da consulta."><meta name="theme-color" content="#2436d9"><meta property="og:title" content="Compare3 — Compare produtos antes de comprar"><meta property="og:description" content="Compare preço e características antes de comprar. Ofertas com data da consulta."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Compare3 — Compare produtos antes de comprar"><meta name="twitter:description" content="Compare preço e características antes de comprar. Ofertas com data da consulta.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/estilos.css"><link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/img/icone-v2.svg"><link rel="apple-touch-icon" href="/img/icone-v2.png"><link rel="canonical" href="https://serene-yeot-c06d2f.netlify.app/"><meta property="og:url" content="https://serene-yeot-c06d2f.netlify.app/"><meta property="og:image" content="https://serene-yeot-c06d2f.netlify.app/img/compartilhar.png"><meta name="twitter:image" content="https://serene-yeot-c06d2f.netlify.app/img/compartilhar.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Compare3","url":"https://serene-yeot-c06d2f.netlify.app/"}</script></head><body>
+<noscript><p style="padding:16px">Ative o JavaScript para ver as ofertas e os duelos.</p></noscript><header><div class="w"><a href="/" data-r="inicio" class="marca"><img src="img/logo.svg" width="512" height="140" alt="Compare3"></a><nav><a href="/" data-r="inicio" class="on"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10'/></svg> Início</a><a href="/duelos" data-r="duelos"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 4l12 12M20 4L8 16M14 18l4-4M6 14l4 4M16 16l4 4M8 16l-4 4'/></svg> Duelos</a><a href="/ofertas" data-r="ofertas"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M3 12V3h9l9 9-9 9zM7.5 7.5h.01'/></svg> Ofertas</a><a href="/analises" data-r="analises"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 3h14v18H5zM8 8h8M8 12h8M8 16h5'/></svg> Análises</a><a href="/guias" data-r="guias"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 5h7v15H4zM13 5h7v15h-7z'/></svg> Guias</a><a href="/trocar" data-r="trocar"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 8h14l-4-4M20 16H6l4 4'/></svg> Trocar?</a></nav></div></header><p id="aviso-preco">Preços consultados no Mercado Livre em 25/12/2026 e podem mudar. Confira o valor na loja.</p><section id="inicio">
+<div class="hero"><div class="w"><div style="flex:1"><h1>Na dúvida entre dois? Coloque frente a frente.</h1><p>Compare produtos antes de comprar.</p><form class="busca" id="form"><input id="q" placeholder="Digite o nome do produto" aria-label="Buscar produto"><button class="bt">Buscar →</button></form><p class="gratis">Grátis e sem cadastro. <a href="/comparar">Comparar celulares nas lojas</a></p></div><div id="ringue"></div></div></div>
+<div class="w"><div class="col" style="display:block"><div><h2><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 2 2 1-2 1-4 1-7z'/></svg> As melhores ofertas para você</h2><div class="grid" id="top"></div></div></div></div><div class="w" id="como"><h2>Como funciona</h2><ol class="passos"><li class="card"><span class="num">1</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 7h6M17 4v6"/></svg><b>Escolha dois produtos</b><span>Da mesma categoria, para a disputa ser justa.</span></li><li class="card"><span class="num">2</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2 6h6L6 7M18 7l-2 6h6l-2-6"/></svg><b>Veja o duelo</b><span>Compare os preços nas três lojas e veja para quem cada um serve.</span></li><li class="card"><span class="num">3</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M5 9v11h14V9M9 20v-6h6v6"/></svg><b>Confira na loja</b><span>Preço e estoque mudam. Quem manda é a página da loja.</span></li></ol><a class="bt of-mais" href="/duelos" data-r="duelos">Fazer meu primeiro duelo →</a></div><div class="w" id="prontos"><h2>Duelos prontos</h2><div class="tres" id="dp"></div><a class="bt out of-mais" href="/analises" data-r="analises">Ler as análises →</a></div><div class="w" id="orc"><h2>Ofertas por orçamento</h2><div id="faixas"><button type="button" data-f="0" aria-pressed="true">Até R$ 500</button><button type="button" data-f="1" aria-pressed="false">De R$ 500 a R$ 1.500</button><button type="button" data-f="2" aria-pressed="false">Acima de R$ 1.500</button></div><div class="grid" id="fx"></div></div><div class="w" id="guias"><h2>Guias de compra</h2><details class="card"><summary>O que olhar antes de comprar um fone</summary><p>Veja se ele é intra-auricular ou de encaixe aberto, se tem cancelamento de ruído, quantas horas dura a bateria com e sem o estojo e qual a proteção contra água. Confira se funciona bem com o seu celular e qual é a geração exata.</p><p><a href="/guia-fones" data-r="guia-fones">Ler o guia completo</a></p></details><details class="card"><summary>Como escolher um celular</summary><p>Comece pelo uso: fotos, jogos ou o básico. Compare armazenamento, memória, bateria, câmera e por quanto tempo o fabricante promete atualizações. Confira se o aparelho é homologado pela Anatel, se é novo ou recondicionado e quem dá a garantia.</p><p><a href="/guia-celulares" data-r="guia-celulares">Ler o guia completo</a></p></details><details class="card"><summary>Como saber se o desconto é real</summary><p>Pesquise o mesmo modelo em mais de uma loja, some o frete e desconfie de preço anterior muito alto. Veja se o valor vale só no Pix, com cupom ou para assinantes, e confira a reputação do vendedor.</p><p><a href="/guia-descontos" data-r="guia-descontos">Ler o guia completo</a></p></details></div><div class="w" id="faq"><h2>Perguntas frequentes</h2><details class="card"><summary>O Compare3 vende produtos?</summary><p>Não. A compra, o pagamento, a entrega e a garantia são tratados com a loja.</p></details><details class="card"><summary>Os preços são atuais?</summary><p data-real="Os preços têm a data da consulta e podem mudar. Confirme o valor na loja.">Os preços mostram a data da consulta e podem mudar. Confirme o valor na loja.</p></details><details class="card"><summary>Preciso criar uma conta?</summary><p>Não. A busca e os duelos funcionam sem cadastro.</p></details><details class="card"><summary>Como funcionam os links de afiliado?</summary><p>Quando um link é de afiliado, o site pode receber comissão pela compra, sem custo extra para você.</p></details><details class="card"><summary>Por que alguns produtos não têm duelo?</summary><p>O duelo compara itens da mesma categoria. Quando há só um produto nela, não existe adversário.</p></details></div><div class="w"><h2>Produtos por categoria</h2><div id="cat-inicio"></div></div></section><section id="duelos" hidden><div class="hero dh"><div class="w"><div><h1>Qual dos dois levar?</h1><p>Escolha dois produtos da mesma categoria e compare preço e características.</p></div></div></div>
+<div class="w"><div class="card" id="escolha" style="margin-top:16px;overflow:visible"><h2 style="margin:0">Monte o seu duelo</h2><div class="escolhas"><div class="ac"><label for="ia">Primeiro produto</label><input id="ia" aria-label="Primeiro produto" autocomplete="off" placeholder="Digite ou escolha um produto" role="combobox" aria-expanded="false" aria-controls="la"><div class="ops" id="la" hidden></div><select id="a" hidden></select></div><div class="ac"><label for="ib">Segundo produto</label><input id="ib" aria-label="Segundo produto" autocomplete="off" placeholder="Digite ou escolha um produto" role="combobox" aria-expanded="false" aria-controls="lb"><div class="ops" id="lb" hidden></div><select id="b" hidden></select></div></div><div id="aviso" role="status"></div></div>
+<div class="card dest"><h2 class="tit"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 4v16M7 20h10M4 7h16M4 7l-2 6h6L6 7M18 7l-2 6h6l-2-6'/></svg> Duelos em Destaque</h2><div id="ring"></div><div class="faixa"><b id="res" aria-live="polite"></b><a class="bt" href="#full" id="ver-comp"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 20v-6M12 20V9M19 20V4'/></svg> Ver Comparativo Completo →</a></div></div>
+<div id="full"></div><div class="col"><div><h2><em><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 2 2 1-2 1-4 1-7z'/></svg> Duelos Populares</em><br>Para comparar agora</h2><div class="pops" id="pop"></div></div></div>
+</div><div class="w du"><h2>Duelos por categoria</h2><p>Toque em um produto para levá-lo ao duelo.</p><div id="cat-duelos"></div>
+<h2>O que conferir antes de escolher</h2><div class="du-g"><div class="card"><h3>Fones de ouvido</h3><ul><li>Decida se o cancelamento de ruído faz falta na sua rotina.</li><li>Compare a bateria dos fones e o total com o estojo.</li><li>Veja se os recursos funcionam no seu celular.</li></ul><a href="/guia-fones">Guia de fones →</a></div><div class="card"><h3>Celulares</h3><ul><li>Escolha o sistema que você já sabe usar.</li><li>Confira armazenamento, memória e versão 4G ou 5G.</li><li>Veja se o aparelho é homologado pela Anatel.</li></ul><a href="/guia-celulares">Guia de celulares →</a></div><div class="card"><h3>Air fryer</h3><ul><li>Litro total da cuba não é o espaço útil do cesto.</li><li>Escolha a voltagem certa: 127 V ou 220 V.</li><li>Meça o espaço na bancada.</li></ul><a href="/analise-airfryer">Comparativo de air fryers →</a></div><div class="card"><h3>Qualquer oferta</h3><ul><li>Desconfie de preço muito abaixo das outras lojas.</li><li>Some o frete antes de decidir.</li><li>Confira vendedor, nota fiscal e garantia.</li></ul><a href="/guia-descontos">Como saber se o desconto é real →</a></div></div>
+<h2>Dúvidas sobre os duelos</h2><details class="card"><summary><b>Como o duelo escolhe o menor preço?</b></summary><p>Para cada produto, o duelo usa o menor valor cadastrado entre Mercado Livre, Shopee e Amazon. O frete não entra na conta, então confira o total na loja.</p></details><details class="card"><summary><b>Posso comparar produtos de categorias diferentes?</b></summary><p>O comparativo completo aparece só para produtos da mesma categoria, porque preços de itens diferentes não ajudam a decidir.</p></details><details class="card"><summary><b>O Compare3 testa os produtos?</b></summary><p>Não. As comparações usam informações de fabricantes e lojas.</p></details><details class="card"><summary><b>O Compare3 vende os produtos?</b></summary><p>Não. A compra é feita na loja escolhida. Quando um link for de afiliado, o site pode receber comissão, sem custo extra para você.</p></details></div></section><section id="ofertas" hidden><div class="hero"><div class="w"><div class="of-txt"><h1>As <em>melhores ofertas</em> em um só lugar!</h1><p>Filtre, ordene e confira o preço no anúncio.</p></div><div class="of-varal"><div class="of-etq"><img src="img/mercado-livre.webp" width="336" height="300" alt="Mercado Livre"></div><div class="of-etq"><img src="img/shopee.webp" width="300" height="300" alt="Shopee"></div><div class="of-etq"><img src="img/amazon.webp" width="288" height="150" alt="Amazon"></div></div></div></div><div class="w"><p id="cats"></p><label>Ordenar por: <select id="ord" aria-label="Ordenar por" style="flex:none"><option value="">Mais relevantes</option><option value="p">Menor preço</option><option value="d">Maior desconto</option></select></label><div class="col"><div class="grid" id="lista"></div><div style="display:grid;gap:14px"><div class="card lado"><h2 style="margin:0"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11z'/></svg> Antes de comprar</h2><span>Some o frete, veja o prazo e a reputação do vendedor.</span></div><div class="card escuro"><h2 style="margin:0">Compare antes de pagar</h2><span>Confira preço, frete e vendedor.</span><a class="bt" href="/duelos" data-r="duelos">Fazer um duelo →</a></div></div></div></div></section><section id="produto" hidden><div class="w" id="pg"></div></section><footer class="rod"><div class="rod-in"><div class="rod-marca"><a href="/" data-r="inicio"><img src="img/logo.svg" width="512" height="140" loading="lazy" alt="Compare3"></a><p>Compare. Economize. Compre melhor.</p></div><nav class="rod-cols" style="display:grid" aria-label="Políticas"><div><h3>Institucional</h3><a href="/sobre" data-r="sobre">Sobre o Compare3</a><a href="/contato" data-r="contato">Contato</a><a href="/editorial" data-r="editorial">Política Editorial e de Preços</a><a href="/acessibilidade" data-r="acessibilidade">Acessibilidade</a><a href="/mapa-do-site" data-r="mapa-do-site">Mapa do Site</a></div><div><h3>Privacidade</h3><a href="/privacidade" data-r="privacidade">Política de Privacidade</a><a href="/cookies" data-r="cookies">Política de Cookies</a><a href="/direitos" data-r="direitos">Seus Direitos (LGPD)</a><a href="/seguranca" data-r="seguranca">Segurança e Prevenção de Golpes</a></div><div><h3>Uso e anúncios</h3><a href="/termos" data-r="termos">Termos de Uso</a><a href="/publicidade" data-r="publicidade">Política de Publicidade e AdSense</a><a href="/afiliados" data-r="afiliados">Divulgação de Afiliados</a><a href="/compras" data-r="compras">Compras, Trocas e Devoluções</a><a href="/direitos-autorais" data-r="direitos-autorais">Direitos Autorais e Marcas</a></div></nav></div><small data-real="Preços podem mudar: confirme na loja. Quando um link for de afiliado, o site pode receber comissão pela compra, sem custo extra para você.">Preços podem mudar: confirme na loja. Quando um link for de afiliado, o site pode receber comissão pela compra, sem custo extra para você.</small></footer>
+
+<script src="/produtos.js"></script><script src="/js/tipos.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/config-pagina.js"></script>
+<script src="/js/melhorias.js"></script>
+<script src="/js/fichas.js"></script>
+<script src="/js/comparativo.js"></script>
+<script src="/js/extras.js"></script><script src="/js/barras.js"></script>
 <script>
-const F={Vestidos:'M38 8h6q6 10 12 0h6l4 24-6 8 18 52H22l18-52-6-8z',Blusas:'M35 14h8q7 9 14 0h8l24 18-10 16-9-6v44H30V42l-9 6L11 32z',Calças:'M32 8h36l8 86H58L50 38l-8 56H24z',Tênis:'M10 48l20-8 14 14 40 12q10 5 6 16H10z',Sandálias:'M8 72q35-6 58 0l26 2v10H8zM22 70q12-34 28 0h-9q-5-18-10 0zM76 40h8v34h-8z',Bolsas:'M20 40h60l8 50H12zM34 40q0-28 16-28t16 28h-8q0-19-8-19t-8 19z'};
-const K=Object.keys(F),C=['#8B1E4A','#1f3a5f','#c58b5c','#2F6B4F','#c9485b','#6b5b95'];
-const N=['Aurora','Lis','Maré','Sol','Jade','Luar'];
-const P=K.flatMap((c,i)=>[0,1,2,3].map(j=>{const v=59+i*14+j*23;return{c,n:(c==='Tênis'?c:c.replace(/s$/,''))+' '+N[(i+j)%6],cor:C[(i+j*2)%6],v,de:v+20+j*10}}));
-const $=i=>document.getElementById(i);
-const svg=p=>p.img?'<img class="foto" src="'+p.img+'" alt="'+p.n+'">':'<div class="foto">Foto em breve</div>';
-const R=v=>'R$ '+v+',90';
-const card=p=>'<div class="p"><span class="tag">-'+Math.round((1-p.v/p.de)*100)+'%</span>'+svg(p)+'<b>'+p.n+'</b><s>'+R(p.de)+'</s><span class="price">'+R(p.v)+'</span><small>Para: '+info(p).oc.join(' e ')+'</small>'+(p.link?'<a href="'+p.link+'" target="_blank" rel="sponsored noopener">Ver na loja</a>':'')+'</div>';
-function lista(l,t){
- $('tit').textContent=t;
- $('lista').innerHTML=l.length?l.map(p=>card(p).replace(/<\/div>$/,'<button data-d="'+p.c+'" data-i="'+P.indexOf(p)+'">Comparar</button></div>')).join(''):'<p>Nada encontrado. Tente "bolsa" ou "tênis".</p>';
-}
-const ofertas=()=>lista(P.filter((p,i)=>i%3==0),'Destaques');
-let cat=K[0],fila=[],dupla=[],gosto={},hist=[];
-const info=p=>{const j=P.indexOf(p)%4;return{conf:[2,4,3,5][j],oc:[['festa'],['trabalho','passeio'],['festa','trabalho'],['passeio']][j]}};
-function nota(p){
- const x=info(p),oc=$('oc').value,pri=$('pri').value;
- let s=50+x.conf*(pri==='conf'?9:4)-p.v/(pri==='preco'?4:12)+(gosto[p.cor]||0)*8;
- if(oc)s+=x.oc.includes(oc)?20:-15;
- return Math.max(10,Math.min(98,Math.round(s)));
-}
-function motivo(p,o){
- const x=info(p),y=info(o),m=[];
- if(x.oc.includes($('oc').value))m.push('Vai bem em '+$('oc').value);
- if(x.conf>y.conf)m.push('Mais confortável');
- if(p.v<o.v)m.push('R$ '+(o.v-p.v)+' mais barato');
- if(gosto[p.cor])m.push('Tem uma cor que você já escolheu');
- return m.join('. ')||'Vale pelo visual, se for o seu estilo';
-}
-function duelo(c,i){
- cat=c;gosto={};hist=[];$('q1').value=$('q2').value=$('aviso').textContent='';opcoes('l1',P);opcoes('l2',P);
- let l=P.filter(p=>p.c===c&&p.v<=+$('max').value&&(!$('pe').value||!/Tênis|Sandálias/.test(c)||P.indexOf(p)%2===1)).sort((a,b)=>nota(b)-nota(a));
- if(i!=null&&l.includes(P[i]))l=[P[i],...l.filter(p=>p!==P[i])];
- dupla=l.slice(0,2);fila=l.slice(2);desenha();
-}
-const D={Vestidos:['Viscose','Sandália e bolsa pequena'],Blusas:['Algodão','Calça jeans ou saia'],Calças:['Sarja com elastano','Blusa lisa e tênis ou sandália'],Tênis:['Tecido e sola de borracha','Jeans ou vestido casual'],Sandálias:['Sintético com tiras','Vestido ou calça de alfaiataria'],Bolsas:['Sintético com forro','Looks lisos, como ponto de cor']};
-function ficha(p){
- const x=info(p),[mat,comb]=D[p.c],bolsa=p.c==='Bolsas';
- const forma=/Tênis|Sandálias/.test(p.c)?'<br>Forma: '+(P.indexOf(p)%2?'larga':'regular'):'';
- const conf=bolsa?'':'<br>Conforto: '+x.conf+' de 5'+forma;
- const uso=bolsa?'Confira se cabe o que você costuma levar.':x.conf>=4?'Boa escolha para várias horas de uso.':'Para muitas horas, eu escolheria algo mais confortável.';
- const medida=bolsa?'Compare as medidas com uma bolsa que você já usa.':/Tênis|Sandálias/.test(p.c)?'Meça o pé e compare com a tabela da marca.':'Compare busto, cintura e quadril com a tabela da marca.';
- return '<p><b>Informações</b><br>Material: '+mat+conf+'<br>Combina com: '+comb+'</p><p><b>Para qual ocasião</b><br>'+['festa','trabalho','passeio'].map(o=>o+': '+(x.oc.includes(o)?'indicado':'não indicado')).join('<br>')+'</p><p><b>Minha opinião</b><br>'+uso+'</p><p><b>Dúvida de tamanho?</b><br>'+medida+'</p>';
-}
-function opcoes(id,l){$(id).innerHTML=l.map(p=>'<option value="'+p.n+'">'+p.c+'</option>').join('')}
-const acha=t=>P.find(p=>p.n.toLowerCase()===t.trim().toLowerCase());
-function escolhidos(){
- const a=acha($('q1').value),b=acha($('q2').value);
- opcoes('l2',a?P.filter(p=>p.c===a.c&&p!==a):P);
- let m='';
- if(($('q1').value&&!a)||($('q2').value&&!b))m='Escolha um nome da lista.';
- else if(a&&b&&a===b)m='Escolha dois produtos diferentes.';
- else if(a&&b&&a.c!==b.c)m='Escolha dois produtos da mesma categoria.';
- $('aviso').textContent=m;
- if(a&&b&&!m){cat=a.c;dupla=[a,b];fila=[];gosto={};hist=[];desenha()}
-}
-$('q1').onchange=$('q2').onchange=escolhidos;
-function botao(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;$('acoes').append(b)}
-function desenha(){
- $('chips').innerHTML=K.map(c=>'<button data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+c+'</button>').join('');
- $('acoes').innerHTML='';
- if(dupla.length<2){$('rodada').textContent='Não há duas opções nesse orçamento. Aumente o limite para duelar.';$('arena').innerHTML='';return}
- $('rodada').textContent='Compare e toque em Escolher este. Faltam '+(fila.length+1)+' escolha(s).';
- const [a,b]=dupla,na=nota(a),nb=nota(b);
- $('arena').innerHTML=dupla.map((p,k)=>{const eu=nota(p),ou=k?na:nb;return card(p).replace(/<\/div>$/,'<b>'+(eu>ou?'Minha sugestão · ':'')+eu+'% para você</b><small>'+motivo(p,dupla[1-k])+'</small>'+ficha(p)+'<button>Escolher este</button></div>')}).join('');
- [...$('arena').children].forEach((el,k)=>el.querySelector('button').onclick=()=>escolhe(k));
- if(fila.length>1)botao('Nenhum dos dois',()=>{guarda();dupla=fila.splice(0,2);desenha()});
- if(hist.length)botao('Voltar',()=>{({dupla,fila,gosto}=hist.pop());desenha()});
-}
-const guarda=()=>hist.push({dupla:[...dupla],fila:[...fila],gosto:{...gosto}});
-function escolhe(k){
- guarda();const g=dupla[k];gosto[g.cor]=(gosto[g.cor]||0)+1;
- if(fila.length){dupla[1-k]=fila.shift();desenha();return}
- $('rodada').textContent='Você escolheu: '+g.n;
- $('arena').innerHTML=card(g)+'<div>'+ficha(g)+'</div>';
- $('acoes').innerHTML='';botao('Duelar de novo',()=>duelo(cat));botao('Voltar',()=>{({dupla,fila,gosto}=hist.pop());desenha()});
-}
-['oc','pri','max','pe'].forEach(id=>$(id).onchange=()=>duelo(cat));
-const Q=[['Vou a uma festa','Sandálias',{oc:'festa'}],['Trabalho em pé','Tênis',{oc:'trabalho',pri:'conf'}],['Meu pé é largo','Sandálias',{pe:'largo',pri:'conf'}],['Até R$ 100','Vestidos',{max:'100',pri:'preco'}]];
-Q.forEach(([t,c,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('oc').value=f.oc||'';$('pri').value=f.pri||'';$('max').value=f.max||'999';$('pe').value=f.pe||'';duelo(c);location.hash='duelo'};$('duvidas').append(b)});
-$('menu').innerHTML=K.map(c=>'<a href="#inicio" data-f="'+c+'">'+c+'</a>').join('')+'<a href="#inicio" data-f="">Destaques</a>';
-$('cats').innerHTML=K.map(c=>'<button class="cat" data-f="'+c+'">'+c+'</button>').join('');
-const S=[['Looks para a virada do ano','Vestidos','Ver vestidos'],['Sandálias para dançar a noite toda','Sandálias','Ver sandálias'],['Na dúvida? Coloque para duelar','Bolsas','Ver bolsas']];
-$('banner').innerHTML=S.map(([t,c,b])=>'<div class="slide"><h1>'+t+'</h1><button data-f="'+c+'">'+b+'</button></div>').join('');
-let at=0;
-const gira=()=>[...$('banner').children].forEach((s,i)=>{s.style.transform='translateX('+(i-at)*100+'%)';s.inert=i!==at});
-gira();setInterval(()=>{at=(at+1)%3;gira()},4500);
-document.addEventListener('click',e=>{
- const t=e.target.closest('[data-f],[data-d],[data-c]');if(!t)return;
- const {f,d,c,i}=t.dataset;
- if(f!==undefined){f?lista(P.filter(p=>p.c===f),f):ofertas();location.hash='inicio';setTimeout(()=>$('tit').scrollIntoView(),50)}
- if(d){location.hash='duelo';duelo(d,+i)}
- if(c)duelo(c);
-});
-$('busca').oninput=e=>{const q=e.target.value.toLowerCase().trim();location.hash='inicio';q?lista(P.filter(p=>(p.n+' '+p.c).toLowerCase().includes(q)),'Resultados'):ofertas()};
-const E='[seu e-mail de contato]',RESP='[nome ou empresa responsável, CPF/CNPJ]';
-const POL={
-privacidade:['Política de Privacidade',[['Quem somos',RESP+'. Contato: '+E+'.'],['Dados que tratamos','Dados de navegação, como endereço IP, tipo de aparelho e páginas visitadas, e o que você enviar ao entrar em contato. O duelo funciona no seu navegador e não guarda suas respostas. Não pedimos fotos.'],['Para que usamos','Para o site funcionar, responder mensagens, medir o uso e exibir anúncios, com base no consentimento ou no legítimo interesse, conforme o caso.'],['Com quem há compartilhamento','Provedor de hospedagem, Google (fontes e, quando ativado, anúncios do AdSense), Awin e lojas parceiras quando você clica em um link. Esses serviços podem tratar dados fora do Brasil.'],['Anúncios do Google','Terceiros, incluindo o Google, usam cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Você pode desativar a publicidade personalizada nas Configurações de anúncios do Google (adssettings.google.com). Saiba mais em policies.google.com/technologies/partner-sites.'],['Seus direitos (LGPD)','Você pode pedir acesso, correção, exclusão, portabilidade, informação sobre compartilhamento e retirar o consentimento pelo e-mail '+E+'. Também pode reclamar à ANPD.'],['Prazo e menores','Guardamos os dados só pelo tempo necessário ou exigido por lei. O site não é dirigido a menores de 18 anos.']]],
-cookies:['Política de Cookies',[['O que são','Pequenos arquivos ou registros guardados no navegador.'],['Tipos','Necessários para o site funcionar; de medição; de publicidade (Google e parceiros); e de afiliados, que registram que você chegou à loja por nosso link.'],['Sua escolha','Cookies não necessários devem depender da sua escolha no aviso de cookies, e você pode apagá-los nas configurações do navegador.']]],
-termos:['Termos de Uso',[['O serviço','Ajudamos a comparar produtos. As sugestões são orientativas e não garantem caimento, tamanho ou conforto.'],['Compras','Não vendemos produtos. Preço, estoque, entrega, troca e garantia são da loja onde você comprar. Confira tudo lá antes de pagar.'],['Uso permitido','Não use o site para fins ilegais nem para prejudicar seu funcionamento.'],['Mudanças e lei','Estes termos podem mudar, com a data atualizada. Aplica-se a lei brasileira, respeitados os direitos do consumidor.']]],
-afiliados:['Aviso de Afiliados',[['Comissão','Alguns links são de afiliado. Se você comprar por eles, o site poderá receber comissão, sem custo adicional para você.']]],
-sobre:['Sobre',[['Nossa ideia','Ajudar quem está em dúvida entre duas peças a decidir com mais calma.']]],
-contato:['Contato',[['Fale com a gente',E]]]};
-function rota(){
- const h=location.hash.slice(1),pol=POL[h]||h==='mapa',d=h==='duelo';
- $('duelo').hidden=!d;$('pol').hidden=!pol;$('inicio').hidden=!!(d||pol);
- if(h==='mapa')$('pol').innerHTML='<h2>Mapa do site</h2><p><a href="#inicio">Início</a></p><p><a href="#duelo">Duelo</a></p>'+Object.keys(POL).map(k=>'<p><a href="#'+k+'">'+POL[k][0]+'</a></p>').join('');
- else if(pol)$('pol').innerHTML='<h2>'+pol[0]+'</h2><p>Rascunho de 26/12/2026.</p>'+pol[1].map(([t,x])=>'<h3>'+t+'</h3><p>'+x+'</p>').join('');
- scrollTo(0,0);
-}
-onhashchange=rota;ofertas();duelo(cat);rota();
-</script>
-</body>
-</html>
+/* duelos prontos se revezando no topo; para com o mouse ou o teclado em cima */
+(()=>{const r=document.getElementById('ringue');
+const l=[...document.querySelectorAll('#dp .pronto')].sort((x,y)=>y.textContent.startsWith('Celulares')-x.textContent.startsWith('Celulares'));
+if(!r||!l.length)return;let i=0;
+const mostrar=()=>{const o=l[i],c=o.cloneNode(true);c.onclick=()=>o.click();r.replaceChildren(c);
+if(c.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.animate([{opacity:0,transform:'translateX(30px)'},{opacity:1,transform:'none'}],350)};
+mostrar();
+setInterval(()=>{if(document.hidden||r.matches(':hover')||r.contains(document.activeElement)||!r.offsetParent)return;i=(i+1)%l.length;mostrar()},4000)})();
+</script><form name="alerta-preco" data-netlify="true" hidden><input name="produto"><input name="valor"><input name="email"></form></body></html>

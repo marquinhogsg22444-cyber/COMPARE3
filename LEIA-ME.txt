@@ -1,0 +1,26 @@
+COMPARE3 - COMO PUBLICAR
+
+Envie o conteúdo deste pacote (index.html, produtos.js e a pasta img) para a hospedagem.
+
+Antes de publicar (quase tudo em produtos.js):
+1. Nome e e-mail já preenchidos: teste se o e-mail recebe mensagens.
+2. Preços reais de cada loja. precoAntigo só se foi praticado; senão, null.
+3. Links de cada anúncio ou de afiliado em "links".
+4. Depois de conferir TODOS os preços, preencha conferidoEm.
+5. Fotos: confirme que você pode usar cada uma e as marcas; envie a do Redmi Note 13.
+6. Fichas técnicas vazias e textos "Para quem serve": conferir nas páginas dos fabricantes.
+7. Revise as políticas (privacidade, termos, afiliados), de preferência com um profissional.
+
+Os preços não se atualizam sozinhos.
+
+NETLIFY
+Arraste este pacote inteiro. Cada .html vira uma página (/duelos, /ofertas, ...).
+Para testar no computador, use o Compare3.html (as páginas separadas só funcionam hospedadas).
+Endereço usado no SEO: https://serene-yeot-c06d2f.netlify.app (se mudar, os arquivos precisam ser gerados de novo).
+
+ANÁLISES
+Edite analise-fones.html, analise-celulares.html e analise-som.html no Bloco de Notas
+(troque só o texto entre as marcas). Apague a linha do "Rascunho" depois de revisar.
+
+PASTAS
+produtos.js: catálogo e contato. css/: estilos. js/: funcionamento. partes/: topo e rodapé (depois de editar, rode python3 montar.py).
