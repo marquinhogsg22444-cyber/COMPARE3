@@ -1,0 +1,74 @@
+{
+  "Celulares": [
+    "Apple iPhone 13 128GB", "Apple iPhone 14 128GB", "Apple iPhone 15 128GB", "Apple iPhone 15 Pro Max 256GB", "Apple iPhone 16 128GB",
+    "Apple iPhone 16 Pro 256GB", "Apple iPhone 16e 128GB", "Apple iPhone 17 256GB", "Samsung Galaxy S23 256GB", "Samsung Galaxy S24 256GB",
+    "Samsung Galaxy S25 256GB", "Samsung Galaxy S25 Ultra 512GB", "Samsung Galaxy S26 256GB", "Samsung Galaxy A05 128GB", "Samsung Galaxy A15 128GB",
+    "Samsung Galaxy A16 128GB", "Samsung Galaxy A17 128GB", "Samsung Galaxy A25 128GB", "Samsung Galaxy A35 256GB", "Samsung Galaxy A55 256GB",
+    "Samsung Galaxy A57 128GB", "Samsung Galaxy M15 128GB", "Samsung Galaxy M35 256GB", "Samsung Galaxy M55 256GB", "Motorola Moto G04 64GB",
+    "Motorola Moto G06 64GB", "Motorola Moto G06 256GB", "Motorola Moto G14 128GB", "Motorola Moto G24 128GB", "Motorola Moto G34 256GB",
+    "Motorola Moto G37 128GB", "Motorola Moto G54 256GB", "Motorola Moto G67 128GB", "Motorola Moto G84 256GB", "Motorola Moto G86 256GB",
+    "Motorola Moto Edge 50 Fusion 256GB", "Motorola Moto Edge 50 Pro 512GB", "Xiaomi Redmi Note 13 128GB", "Xiaomi Redmi Note 13 Pro 256GB", "Xiaomi Redmi Note 14 128GB",
+    "Xiaomi Redmi Note 14 Pro 256GB", "Xiaomi Redmi 13C 128GB", "Xiaomi Redmi 14C 128GB", "Xiaomi Poco X6 Pro 256GB", "Xiaomi Poco M6 Pro 256GB",
+    "Realme Note 80s 128GB", "Realme C65 128GB", "Realme 12 256GB", "Infinix Note 40 256GB", "Asus ROG Phone 8 256GB"
+  ],
+  "Tablets": [
+    "Samsung Galaxy Tab A9 64GB", "Samsung Galaxy Tab A9 128GB", "Samsung Galaxy Tab A9+ 128GB", "Samsung Galaxy Tab S6 Lite 128GB", "Samsung Galaxy Tab S9 FE 128GB",
+    "Samsung Galaxy Tab S10 FE 256GB", "Samsung Galaxy Tab S10 Ultra 512GB", "Lenovo Tab M8 32GB", "Lenovo Tab M9 64GB", "Lenovo Tab M10 64GB",
+    "Lenovo Tab M11 128GB", "Lenovo Tab P11 128GB", "Lenovo Tab P12 256GB", "Lenovo Yoga Tab 13 256GB", "Xiaomi Redmi Pad SE 128GB",
+    "Xiaomi Redmi Pad Pro 256GB", "Xiaomi Pad 6 128GB", "Xiaomi Pad 6S Pro 256GB", "Apple iPad 9 64GB", "Apple iPad 10 64GB",
+    "Apple iPad 10 256GB", "Apple iPad Air M2 128GB", "Apple iPad Air M2 256GB", "Apple iPad Pro M4 256GB", "Apple iPad Mini 6 64GB",
+    "Apple iPad Mini 7 128GB", "Positivo T10 64GB", "Positivo Twist 2 32GB", "Multilaser M10 64GB", "Multilaser M8 32GB",
+    "Amazon Fire HD 8 32GB", "Amazon Fire HD 10 64GB", "Amazon Fire Max 11 128GB", "TCL Tab 10 64GB", "TCL NxtPaper 11 128GB",
+    "Huawei MatePad SE 128GB", "Huawei MatePad 11 128GB", "Realme Pad 2 128GB", "Realme Pad Mini 64GB", "Nokia T20 64GB",
+    "Nokia T21 64GB", "Motorola Tab G70 128GB", "Motorola Tab G84 256GB", "Asus Zenpad 8 32GB", "LG Ultra Tab 128GB",
+    "Philco PTP10 64GB", "Britânia BTP10 64GB", "Acer Iconia Tab 10 64GB", "Acer Iconia Tab P10 128GB", "Blackview Tab 15 256GB"
+  ],
+  "Fones": [
+    "Samsung Galaxy Buds Core", "Samsung Galaxy Buds3 FE", "Samsung Galaxy Buds3", "Samsung Galaxy Buds3 Pro", "Samsung Galaxy Buds2 Pro",
+    "Apple AirPods 2", "Apple AirPods 3", "Apple AirPods 4", "Apple AirPods Pro 2", "JBL Tune 510BT",
+    "JBL Tune 520BT", "JBL Tune 720BT", "JBL Live 460NC", "JBL Live 660NC", "JBL Go 4",
+    "JBL Clip 5", "JBL Charge 5", "JBL PartyBox 110", "JBL PartyBox 310", "Sony WH-CH520",
+    "Sony WH-CH720N", "Sony WH-1000XM4", "Sony WH-1000XM5", "Sony WF-1000XM5", "Sony WF-C500",
+    "Sony ULT Wear", "Edifier W820NB", "Edifier TWS1 Pro 2", "Edifier X5 Pro", "Edifier GX04",
+    "KZ EDX Pro", "KZ ZSN Pro X", "KZ Castor", "KZ ZVX", "QKZ AK6 Pro",
+    "QCY T13", "QCY HT05", "QCY H3", "Redmi Buds 4 Lite", "Redmi Buds 5",
+    "Redmi Buds 6 Active", "Xiaomi Buds 5", "Realme Buds T100", "Realme Buds Air 5", "Huawei FreeBuds SE 2",
+    "Huawei FreeBuds 5i", "Baseus Bowie E3", "Baseus Eli Sport 1", "Motorola Verve Buds 400", "Philips TAT1108"
+  ],
+  "Notebooks": [
+    "Notebook Acer Aspire 5 i5", "Notebook Acer Aspire 3 Ryzen 5", "Notebook Acer Nitro V15 RTX 4050", "Notebook Acer Nitro 5 RTX 3050", "Notebook Acer Chromebook 314",
+    "Notebook Lenovo IdeaPad 1 8GB", "Notebook Lenovo IdeaPad 3 i5", "Notebook Lenovo IdeaPad Slim 3", "Notebook Lenovo ThinkPad E14", "Notebook Lenovo ThinkBook 14",
+    "Notebook Lenovo LOQ RTX 4060", "Notebook Lenovo Yoga Slim 6", "Notebook Dell Inspiron 15 i5", "Notebook Dell Inspiron 15 i7", "Notebook Dell Inspiron 14",
+    "Notebook Dell G15 RTX 3050", "Notebook Dell Latitude 3420", "Notebook Dell Vostro 3520", "Notebook Samsung Book2 i5", "Notebook Samsung Book3 i7",
+    "Notebook Samsung Galaxy Book4", "Notebook Asus Vivobook 15 i5", "Notebook Asus Vivobook 16 Ryzen 5", "Notebook Asus Zenbook 14 OLED", "Notebook Asus TUF Gaming F15",
+    "Notebook Asus ROG Strix G16", "Notebook Asus E510", "Notebook Positivo Motion Q464C", "Notebook Positivo Master N4340", "Notebook Positivo Duo C4128",
+    "Notebook Multilaser Legacy Air", "Notebook Multilaser Legacy Book", "Notebook Vaio FE15 i5", "Notebook Vaio Fit 15 i7", "Notebook Vaio FE14 Ryzen 5",
+    "Notebook HP 240 G9 i5", "Notebook HP Pavilion 15 i5", "Notebook HP Victus 15 RTX 3050", "Notebook HP Envy x360 Ryzen 5", "Notebook LG Gram 16",
+    "Notebook LG Ultra PC 13", "Notebook MSI Modern 14 i5", "Notebook MSI Thin GF63 RTX 4050", "Notebook MSI Katana 15 RTX 4060", "Notebook Compaq Presario CQ35",
+    "Notebook Chuwi HeroBook Pro", "Notebook Tectoy Note QWERTY", "Notebook Infinix INBook X2", "Notebook Xiaomi RedmiBook 15", "Notebook Huawei MateBook D14"
+  ],
+  "TVs": [
+    "Smart TV 32 Polegadas HD Philco", "Smart TV 32 Polegadas Roku TCL", "Smart TV 32 Polegadas AOC", "Smart TV 32 Polegadas Samsung", "Smart TV 32 Polegadas LG",
+    "Smart TV 40 Polegadas Full HD Philco", "Smart TV 40 Polegadas TCL", "Smart TV 40 Polegadas AOC", "Smart TV 43 Polegadas Full HD Samsung", "Smart TV 43 Polegadas 4K Samsung",
+    "Smart TV 43 Polegadas LG", "Smart TV 43 Polegadas TCL", "Smart TV 43 Polegadas Philco", "Smart TV 43 Polegadas Britânia", "Smart TV 43 Polegadas Haier",
+    "Smart TV 43 Polegadas AOC", "Smart TV 43 Polegadas Hisense", "Smart TV 50 Polegadas 4K Samsung", "Smart TV 50 Polegadas 4K LG", "Smart TV 50 Polegadas QLED TCL",
+    "Smart TV 50 Polegadas QLED Haier", "Smart TV 50 Polegadas 4K Philco", "Smart TV 50 Polegadas 4K AOC", "Smart TV 50 Polegadas 4K Britânia", "Smart TV 50 Polegadas Hisense",
+    "Smart TV 55 Polegadas 4K Samsung", "Smart TV 55 Polegadas QLED Samsung", "Smart TV 55 Polegadas OLED LG", "Smart TV 55 Polegadas 4K LG", "Smart TV 55 Polegadas QLED TCL",
+    "Smart TV 55 Polegadas 4K TCL", "Smart TV 55 Polegadas 4K Philco", "Smart TV 55 Polegadas 4K AOC", "Smart TV 55 Polegadas Hisense", "Smart TV 55 Polegadas Roku",
+    "Smart TV 58 Polegadas 4K Philco", "Smart TV 58 Polegadas 4K TCL", "Smart TV 60 Polegadas 4K Samsung", "Smart TV 65 Polegadas 4K Samsung", "Smart TV 65 Polegadas QLED Samsung",
+    "Smart TV 65 Polegadas Neo QLED Samsung", "Smart TV 65 Polegadas OLED LG", "Smart TV 65 Polegadas QLED TCL", "Smart TV 65 Polegadas 4K Philco", "Smart TV 65 Polegadas 4K AOC",
+    "Smart TV 65 Polegadas Hisense", "Smart TV 70 Polegadas 4K Philco", "Smart TV 75 Polegadas 4K Samsung", "Smart TV 75 Polegadas QLED TCL", "Smart TV 85 Polegadas 4K Samsung"
+  ],
+  "Eletrodomésticos": [
+    "Air Fryer Elgin 3,5L", "Air Fryer Britânia 6,5L", "Air Fryer Mondial 4L", "Air Fryer Philco 5L", "Air Fryer Oster 4L",
+    "Air Fryer Electrolux 5L", "Air Fryer Cadence 4L", "Air Fryer Arno 4L", "Air Fryer Oven Britânia 11L", "Air Fryer Oven Philco 12L",
+    "Cafeteira Electrolux ECM10", "Cafeteira Electrolux ECM20", "Cafeteira Electrolux ECM30", "Cafeteira Dolce Gusto Genio S", "Cafeteira Dolce Gusto Mini Me",
+    "Cafeteira Três Corações Luna", "Cafeteira Três Corações Vértuo", "Cafeteira Nespresso Essenza Mini", "Cafeteira Arno Compacta", "Cafeteira Britânia Programável",
+    "Liquidificador Mondial 550W", "Liquidificador Mondial 900W", "Liquidificador Philco 1050W", "Liquidificador Britânia 1000W", "Liquidificador Electrolux 1000W",
+    "Liquidificador Oster 1200W", "Liquidificador Cadence 800W", "Liquidificador Arno 800W", "Liquidificador Elgin 900W", "Liquidificador Ninja 1200W",
+    "Panela de Pressão Elétrica Philco 6L", "Panela de Pressão Elétrica Electrolux 6L", "Panela de Pressão Elétrica Oster 5,7L", "Panela de Pressão Elétrica Britânia 5L", "Panela de Pressão Elétrica Mondial 5L",
+    "Panela de Arroz Electrolux 10 xícaras", "Panela de Arroz Britânia 10 xícaras", "Panela de Arroz Mondial 10 xícaras", "Chaleira Elétrica Mondial 1,8L", "Chaleira Elétrica Electrolux 1,7L",
+    "Chaleira Elétrica Britânia 1,8L", "Chaleira Elétrica Inox 1,8L", "Sanduicheira Elgin 800W", "Sanduicheira Britânia 750W", "Sanduicheira Mondial Grill",
+    "Batedeira Planetária Mondial 700W", "Batedeira Mondial 400W", "Batedeira Britânia 500W", "Multiprocessador Mondial 1000W", "Aspirador Robô Midea M7"
+  ]
+}
