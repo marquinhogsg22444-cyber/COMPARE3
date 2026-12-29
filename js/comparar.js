@@ -24,7 +24,7 @@ function mostrar(){
   $("cp-st").textContent=l.length?l.length+" anúncios":"Nenhum anúncio encontrado.";
 }
 $("cp-q").oninput=$("cp-o").onchange=mostrar;
-const ler=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(!d.produtos?.length)throw new Error("vazio");return d});
+const ler=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{if(!Array.isArray(d.produtos))throw new Error("formato");return d});
 ler("/.netlify/functions/produtos").catch(()=>ler("ofertas-ml.json")).then(d=>{
   todos=d.produtos;mostrar();
   const q=todos.map(p=>p.coletadoEm).filter(Boolean).sort()[0];

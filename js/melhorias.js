@@ -58,7 +58,9 @@ pintar();
 (()=>{if(!CONFIG.conferidoEm)return;
 function marcar(){document.querySelectorAll('.of-c:not([data-datado])').forEach(c=>{c.dataset.datado=1;
 const nome=(c.querySelector('img')||{}).alt||(c.querySelector('h3,strong,b')||{}).textContent||'';
-const s=document.createElement('small');s.className='consulta';s.textContent='Preço consultado em '+CONFIG.conferidoEm+'. ';
+const s=document.createElement('small');s.className='consulta';const foto=(c.querySelector('img')||{getAttribute:()=>''}).getAttribute('src');
+const prod=PRODUTOS.find(p=>p.nome===nome&&p.foto===foto);
+s.textContent='Preço consultado em '+((prod&&prod.consultadoEm)||CONFIG.conferidoEm)+'. ';
 const a=document.createElement('a');a.textContent='Preço errado?';
 a.href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Preço errado: '+nome)+'&body='+encodeURIComponent('Página: '+location.href+'\nProduto: '+nome+'\nValor que vi na loja: ');
 s.append(a);c.append(s)})}
