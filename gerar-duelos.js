@@ -1,7 +1,7 @@
 // Gera uma página por duelo entre os modelos com ficha. Uso: node gerar-duelos.js https://seudominio.com.br
 const fs=require('fs'),ler=f=>fs.readFileSync(f,'utf8');
 const {P,C}=eval(ler('produtos.js')+';({P:PRODUTOS,C:CONFIG})'),M=eval(ler('js/fichas.js')+';MODELOS');
-const site=(process.argv[2]||'https://jolly-conkies-f2deda.netlify.app').replace(/\/$/,'');
+const site=(process.argv[2]||'https://compare3.com.br').replace(/\/$/,'');
 const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const itens=M.map(m=>{const p=P.filter(p=>m.modelo.test(p.nome)&&!/kit/i.test(p.nome)).sort((a,b)=>a.preco-b.preco)[0];if(!p)return;
  return{p,m,nome:p.nome.match(/iPhone \d+e?|Galaxy A\d+/i)[0]}}).filter(Boolean);
