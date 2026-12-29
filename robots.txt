@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://serene-yeot-c06d2f.netlify.app/sitemap.xml
+Sitemap: https://compare3.com.br/sitemap.xml
