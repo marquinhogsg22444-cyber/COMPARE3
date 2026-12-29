@@ -16,7 +16,7 @@ Os preços não se atualizam sozinhos.
 NETLIFY
 Arraste este pacote inteiro. Cada .html vira uma página (/duelos, /ofertas, ...).
 Para testar no computador, use o Compare3.html (as páginas separadas só funcionam hospedadas).
-Endereço usado no SEO: https://serene-yeot-c06d2f.netlify.app (se mudar, os arquivos precisam ser gerados de novo).
+Endereço usado no SEO: https://compare3.com.br (se mudar, os arquivos precisam ser gerados de novo).
 
 ANÁLISES
 Edite analise-fones.html, analise-celulares.html e analise-som.html no Bloco de Notas
