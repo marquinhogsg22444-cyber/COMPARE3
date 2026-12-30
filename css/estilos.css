@@ -336,3 +336,19 @@ h2{font-size:1.65rem;margin:36px 0 14px}
 .of-outras a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:.8rem}
 .of-outras a:hover,.of-outras a:focus-visible{border-color:var(--g);background:var(--soft)}
 .of-outras span{color:var(--g);font-size:.75rem}
+
+/* Shopee, loja parceira. #D73211 mantém o texto branco legível */
+.bt.bt-sh,.tag.bt-sh{background:#D73211;background-image:none;color:#fff;box-shadow:0 4px 12px #ee4d2d40;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.bt.bt-sh:hover,.tag.bt-sh:hover{background:#b92a0e}
+.bt-sh:focus-visible{outline:3px solid #141a4a;outline-offset:2px}
+.selo-parceira{display:block;align-self:center;text-align:center;font-size:.7rem;font-weight:700;color:#B52B0D;margin:2px 0}
+.tag.of-sh{display:none;background:#fff0ec;color:#B52B0D}
+#lista .tag.of-sh{display:inline-block}
+#lista .of-c.tem-sh{border-color:#EE4D2D}
+#lista .of-c .selos{flex-wrap:wrap;gap:4px}
+#ring .prod .bt-sh,.pg-topo .bt-sh{display:flex;margin-top:8px}
+.outras-lojas{margin-top:8px;font-size:.75rem;color:var(--mut)}
+.outras-lojas .of-outras,.pg-topo .of-outras{margin-top:4px}
+#ring .outras-lojas .of-outras{grid-template-columns:1fr}
+.pg-tab a.cel-sh{display:inline-block;background:#fff0ec;border:2px solid #EE4D2D;border-radius:8px;padding:4px 8px;color:#B52B0D}
+.nome-sh{color:#B52B0D}
