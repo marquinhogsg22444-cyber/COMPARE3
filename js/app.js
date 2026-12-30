@@ -9,14 +9,28 @@ const FICHA=PRODUTOS.map(x=>({itens:x.ficha&&x.ficha.length?x.ficha:null}));
 const pos=(n,reserva=0)=>{const i=PRODUTOS.findIndex(p=>p.nome===n||p.anuncio===n);return i<0?reserva:i};
 const L={ml:'Mercado Livre',sh:'Shopee',am:'Amazon'},$=i=>document.getElementById(i),R=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const busca_loja=p=>({ml:'https://lista.mercadolivre.com.br/'+encodeURIComponent(p[0]),sh:'https://shopee.com.br/search?keyword='+encodeURIComponent(p[0]),am:'https://www.amazon.com.br/s?k='+encodeURIComponent(p[0])})[p[4]];
-const url=(p,l)=>{const i=P.findIndex(q=>q[0]===p[0]);return (NORM[i]&&NORM[i].links[l])||busca_loja([p[0],'','','',l])};
+const url=(p,l)=>{let i=P.indexOf(p);if(i<0)i=P.findIndex(q=>q[0]===p[0]);return (NORM[i]&&NORM[i].links[l])||busca_loja([p[0],'','','',l])};
 const AVISO=CONFIG.conferidoEm?'Preços consultados em '+CONFIG.conferidoEm:'Preços de exemplo';
 const antes=(p,v)=>p[2]>v;
 const rot=t=>t.replace(/"/g,'&quot;');
+// ===== Shopee, loja parceira =====
+const temSh=x=>!!(x&&x.links&&typeof x.links.sh==='string'&&x.links.sh.trim());
+// link de busca não é link de afiliado: sai sem rel="sponsored"
+const relDe=u=>String(u).includes('shopee.com.br/search')?'noopener nofollow':'sponsored noopener';
+const noNa=l=>(l==='ml'?'no ':'na ')+L[l];
+const precos=i=>({...OUTRAS[i],[P[i][4]]:P[i][3]});
+// loja do botão principal: Shopee se houver links.sh; senão, a de sempre
+const lojaPrincipal=i=>temSh(PRODUTOS[i])?'sh':P[i][4];
+const seloSh='<span class="selo-parceira">Loja parceira</span>';
+const btShopee=(p,extra='')=>{const u=url(p,'sh');return `<a class="bt bt-sh ${extra}" href="${rot(u)}" target="_blank" rel="${relDe(u)}" aria-label="Ver na Shopee: ${rot(p[0])}">Ver na Shopee</a>${seloSh}`};
 // As outras duas lojas: preço se houver, link do anúncio se houver, senão busca pelo nome
-const outrasDe=(i,p,v,m)=>`<div class="of-outras">${Object.keys(L).filter(l=>l!==m).map(l=>{const tem=NORM[i].links[l],acao=v[l]?R(v[l]):tem?'Ver preço':'Pesquisar';return `<a href="${url(p,l)}" target="_blank" rel="sponsored noopener" aria-label="${acao}: ${rot(p[0])}, ${L[l]}"><b>${L[l]}</b><span>${acao}</span></a>`}).join('')}</div>`;
-const card=p=>{const i=P.indexOf(p),v={...OUTRAS[i],[p[4]]:p[3]},m=Object.keys(L).filter(l=>v[l]).reduce((x,y)=>v[y]<v[x]?y:x);
-return `<div class="card of-c"><div class="selos"><span class="tag cat">${p[5]}</span>${antes(p,v[m])?`<span class="tag off">-${Math.round(100-v[m]/p[2]*100)}%</span>`:''}</div><a class="of-ver" href="#${slug(p)}"><div class="foto"><img loading="lazy" decoding="async" src="${p[1]}" alt="${rot(p[0])}" width="200" height="200" loading="lazy" decoding="async"></div><b>${p[0]}</b></a><div>${antes(p,v[m])?`<s>${R(p[2])}</s> `:''}<span class="preco">${R(v[m])}</span>${antes(p,v[m])?`<div class="of-eco">Você economiza ${R(p[2]-v[m])}</div>`:''}</div><div class="of-onde">${Object.values(v).filter(Boolean).length>1?'Menor preço: ':'Preço '}${Object.values(v).filter(Boolean).length>1?L[m]:(m==='ml'?'no ':'na ')+L[m]}</div><a class="bt of-cta" aria-label="Ver oferta de ${rot(p[0])} ${m==='ml'?'no':'na'} ${L[m]}" href="${url(p,m)}" target="_blank" rel="sponsored noopener">Ver oferta</a>${outrasDe(i,p,v,m)}${P.some(q=>q!==p&&q[5]===p[5])?`<button type="button" class="duelar of-du" data-p="${i}">Duelar</button>`:''}</div>`};
+const outrasDe=(i,p,v,m)=>`<div class="of-outras">${Object.keys(L).filter(l=>l!==m).map(l=>{const tem=NORM[i].links[l],acao=v[l]?R(v[l]):tem?'Ver preço':'Pesquisar',u=url(p,l),titulo=m==='sh'?'Comparar '+noNa(l):L[l];return `<a href="${rot(u)}" target="_blank" rel="${relDe(u)}" aria-label="${acao}: ${rot(p[0])}, ${L[l]}"><b>${titulo}</b><span>${acao}</span></a>`}).join('')}</div>`;
+const card=p=>{const i=P.indexOf(p),v=precos(i),m=Object.keys(L).filter(l=>v[l]).reduce((x,y)=>v[y]<v[x]?y:x,p[4]),sh=temSh(PRODUTOS[i]),pl=sh?'sh':m;
+// com Shopee, o preço grande é o da Shopee (se houver); nunca se mostra preço de outra loja como se fosse dela
+const lp=sh&&v.sh?'sh':m,pr=v[lp],varias=Object.values(v).filter(Boolean).length>1;
+const onde=!sh?(varias?'Menor preço: '+L[m]:'Preço '+noNa(m)):lp!=='sh'?'Preço '+noNa(lp):m!=='sh'&&v[m]<pr?`Preço na Shopee. Mais barato ${noNa(m)}: ${R(v[m])}`:'Preço na Shopee';
+const cta=pl==='sh'?btShopee(p,'of-cta'):`<a class="bt of-cta" aria-label="Ver oferta de ${rot(p[0])} ${noNa(m)}" href="${rot(url(p,m))}" target="_blank" rel="sponsored noopener">Ver oferta</a>`;
+return `<div class="card of-c${sh?' tem-sh':''}"><div class="selos"><span class="tag cat">${p[5]}</span>${sh?'<span class="tag of-sh">Oferta Shopee</span>':''}${antes(p,pr)?`<span class="tag off">-${Math.round(100-pr/p[2]*100)}%</span>`:''}</div><a class="of-ver" href="#${slug(p)}"><div class="foto"><img loading="lazy" decoding="async" src="${p[1]}" alt="${rot(p[0])}" width="200" height="200"></div><b>${p[0]}</b></a><div>${antes(p,pr)?`<s>${R(p[2])}</s> `:''}<span class="preco">${R(pr)}</span>${antes(p,pr)?`<div class="of-eco">Você economiza ${R(p[2]-pr)}</div>`:''}</div><div class="of-onde">${onde}</div>${cta}${outrasDe(i,p,v,pl)}${P.some(q=>q!==p&&q[5]===p[5])?`<button type="button" class="duelar of-du" data-p="${i}">Duelar</button>`:''}</div>`};
 const menor=p=>Math.min(p[3],...Object.values(OUTRAS[P.indexOf(p)]||{}));
 const desc=p=>antes(p,menor(p))?1-menor(p)/p[2]:0;
 // Mostra 8 produtos por vez, com o botão "Mostrar mais". A contagem volta a 8 quando a lista muda.
@@ -27,14 +41,17 @@ let cat='Todas',busca='';
 // acha as palavras em qualquer ordem, no nome ou na categoria
 function achou(p,q){const n=x=>norm(x).replace(/(\d) ?gb\b/g,'$1gb'),s=n(p[0]+' '+p[5]);return n(q).split(/\s+/).every(w=>s.includes(w))}
 function ofertas(){$('cats').innerHTML=['Todas',...new Set(P.map(p=>p[5]))].map(c=>`<button class="tag ${c===cat?'bt':''}" data-c="${c}">${c}</button> `).join('');
-const f=P.filter(p=>(cat==='Todas'||p[5]===cat)&&achou(p,busca));const o=$('ord').value;if(o)f.sort((x,y)=>o==='p'?menor(x)-menor(y):desc(y)-desc(x));paginar('lista',f);if(!f.length)$('lista').innerHTML=(P.length?'<p>Nenhum produto encontrado. Tente outro nome.</p>':'<p>Estamos atualizando as ofertas. Volte em breve.</p>')}
+const f=P.filter(p=>(cat==='Todas'||p[5]===cat)&&achou(p,busca));const o=$('ord').value;if(o)f.sort((x,y)=>o==='p'?menor(x)-menor(y):desc(y)-desc(x));else f.sort((x,y)=>temSh(PRODUTOS[P.indexOf(y)])-temSh(PRODUTOS[P.indexOf(x)]));paginar('lista',f);if(!f.length)$('lista').innerHTML=(P.length?'<p>Nenhum produto encontrado. Tente outro nome.</p>':'<p>Estamos atualizando as ofertas. Volte em breve.</p>')}
 $('cats').onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;busca='';ofertas()}};
 $('form').onsubmit=e=>{e.preventDefault();busca=$('q').value.trim().toLowerCase();cat='Todas';ofertas();location.hash='ofertas'};
 $('top').innerHTML=[...P].sort((x,y)=>desc(y)-desc(x)).slice(0,8).map(card).join('')||'<p>Estamos atualizando as ofertas. Volte em breve.</p>';
 $('top').insertAdjacentHTML('afterend','<a class="bt of-mais" href="#ofertas" id="ver-todas">Ver todas as ofertas</a>');
 $('ver-todas').onclick=()=>{cat='Todas';busca='';ofertas()};
 const op=P.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');$('a').innerHTML=$('b').innerHTML=op;$('a').value=pos("AirPods Pro (2ª geração)",0);$('b').value=pos("JBL Wave Buds",1);
-const lado=(p,n)=>`<div class="prod"><div class="pf"><span class="bt">Produto ${n}</span><img loading="lazy" decoding="async" src="${p[1]}" alt="${rot(p[0])}" width="200" height="200" loading="lazy" decoding="async"></div><div><h3>${p[0]}</h3><div class="preco" style="font-size:1.9rem">${R(p[3])}</div><a class="loj" href="${p[6]||busca_loja(p)}" target="_blank" rel="sponsored noopener">Ver oferta ${p[4]==='ml'?'no':'na'} ${L[p[4]]} ›</a></div></div>`;
+const lado=(p,n)=>{const i=P.indexOf(p),v=precos(i),pl=lojaPrincipal(i),lp=v[pl]?pl:p[4],sh=pl==='sh';
+const nota=!sh?'':lp!=='sh'?`<p>Preço ${noNa(lp)}</p>`:p[4]!=='sh'&&p[3]<v.sh?`<p>Mais barato ${noNa(p[4])}: ${R(p[3])}</p>`:'';
+const cta=sh?`${btShopee(p)}<div class="outras-lojas"><span>Outras lojas</span>${outrasDe(i,p,v,'sh')}</div>`:`<a class="loj" href="${rot(p[6]||busca_loja(p))}" target="_blank" rel="sponsored noopener">Ver oferta ${noNa(p[4])} ›</a>`;
+return `<div class="prod"><div class="pf"><span class="bt">Produto ${n}</span><img loading="lazy" decoding="async" src="${p[1]}" alt="${rot(p[0])}" width="200" height="200"></div><div><h3>${p[0]}</h3><div class="preco" style="font-size:1.9rem">${R(v[lp])}</div>${nota}${cta}</div></div>`};
 function duelo(){if(P.length<2){$('ring').innerHTML='<p>Os duelos voltam assim que os produtos chegarem.</p>';return}['a','b'].forEach(k=>{if(document.activeElement!==$('i'+k))$('i'+k).value=P[$(k).value][0]});full();const x=P[$('a').value],y=P[$('b').value],d=Math.abs(x[3]-y[3]);$('ring').innerHTML=lado(x,'A')+'<span class="vs">VS</span>'+lado(y,'B');
 $('res').textContent=x===y?'Escolha dois produtos diferentes.':x[5]!==y[5]?'Escolha produtos da mesma categoria.':d?`Diferença de ${R(d)} (${Math.round(d/Math.max(x[3],y[3])*100)}%) a favor de ${(x[3]<y[3]?x:y)[0]}`:'Empate no preço.'}
 $('ord').onchange=ofertas;$('a').onchange=$('b').onchange=duelo;
@@ -61,11 +78,15 @@ function media(i){if(!SIMULACAO)return null;const v=Object.keys(L).map(l=>aval(i
 function full(){const i=+$('a').value,j=+$('b').value,x=P[i],y=P[j];$('ver-comp').hidden=x===y||x[5]!==y[5]||PRODUTOS[i].tipo!==PRODUTOS[j].tipo;if($('ver-comp').hidden){$('full').innerHTML='';return}
 const nome=p=>`<th>${p[0]}</th>`,linha=(t,a,b,va,vb)=>`<tr><td>${t}</td><td class="${va?'v':''}">${a}</td><td class="${vb?'v':''}">${b}</td></tr>`;
 const preco=(p,l)=>({...OUTRAS[P.indexOf(p)],[p[4]]:p[3]})[l];
-const loja=(p,l)=>preco(p,l)?`<a href="${url(p,l)}" target="_blank" rel="sponsored noopener">${R(preco(p,l))}<br><small>Comprar ›</small></a>`:`<a href="${url(p,l)}" target="_blank" rel="sponsored noopener">${NORM[P.indexOf(p)].links[l]?'Ver preço':'Pesquisar'}</a>`;
+const loja=(p,l)=>{const k=P.indexOf(p),u=url(p,l),sh=temSh(PRODUTOS[k]),destaque=l==='sh'&&lojaPrincipal(k)==='sh';
+const acao=destaque?'Ver na Shopee':sh?'Comparar':preco(p,l)?'Comprar ›':NORM[k].links[l]?'Ver preço':'Pesquisar';
+const texto=preco(p,l)?`${R(preco(p,l))}<br><small>${acao}</small>`:acao;
+return `<a${destaque?' class="cel-sh"':''} href="${rot(u)}" target="_blank" rel="${relDe(u)}">${texto}</a>${destaque?seloSh:''}`};
+const temParceira=temSh(PRODUTOS[i])||temSh(PRODUTOS[j]),ordem=temParceira?['sh','ml','am']:Object.keys(L);
 const mx=media(i),my=media(j),sx=specs(i),sy=specs(j),val=(s,n)=>(s.find(r=>r[0]===n)||[n,'—'])[1];
 $('full').innerHTML=`<h2>Comparativo completo</h2><div class="card pg-tab"><table><tr><th></th>${nome(x)}${nome(y)}</tr>
 ${linha('Menor preço',R(menor(x)),R(menor(y)),menor(x)<menor(y),menor(y)<menor(x))}
-${Object.keys(L).map(l=>linha(L[l],loja(x,l),loja(y,l))).join('')}
+${ordem.map(l=>linha(l==='sh'&&temParceira?'<b class="nome-sh">Shopee</b>':L[l],loja(x,l),loja(y,l))).join('')}
 ${mx?linha('Nota média',nota(mx.nota),nota(my.nota),nota(mx.nota)>nota(my.nota),nota(my.nota)>nota(mx.nota)):''}
 ${mx?linha('Total de avaliações',mx.qtd.toLocaleString('pt-BR'),my.qtd.toLocaleString('pt-BR')):''}
 ${mx?Object.keys(L).map(l=>linha('Avaliação: '+L[l],nota(aval(i,l).nota)+' ('+aval(i,l).qtd+')',nota(aval(j,l).nota)+' ('+aval(j,l).qtd+')')).join(''):''}
@@ -75,8 +96,11 @@ function paraQuem(i){const t=PARA[i];if(!t)return '<p>Texto a preencher.</p>';co
 return `<p><b>${t[0]}</b></p><p>${t[3].map(x=>`<span class="tag cat">${x}</span>`).join(' ')}</p><div class="pg-para"><div class="card"><b>✅ Boa escolha se você</b>${lista(t[1])}</div><div class="card"><b>⚠️ Melhor procurar outro se você</b>${lista(t[2])}</div></div><div class="card lado" style="margin-top:12px"><span><b>Antes de comprar:</b> ${t[4]}</span></div><small>Textos de exemplo, a revisar.</small>`}
 function slug(p){return 'produto-'+p[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function produto(p){const i=P.indexOf(p),f=FICHA[i]||{},v={...OUTRAS[i],[p[4]]:p[3]},m=menor(p),ls=Object.keys(L).filter(l=>v[l]),loja=ls.find(l=>v[l]===m),rivais=P.filter(q=>q!==p&&q[5]===p[5]);
-$('pg').innerHTML=`<p><a href="#ofertas">‹ Todas as ofertas</a></p><div class="card pg-topo"><div class="foto"><img loading="lazy" decoding="async" src="${p[1]}" alt="${rot(p[0])}" width="200" height="200" loading="lazy" decoding="async"></div><div><span class="tag cat">${p[5]}</span><h1>${p[0]}</h1>${antes(p,m)?`<s>${R(p[2])}</s> `:''}<span class="preco">${R(m)}</span>${antes(p,m)?`<div class="of-eco">Você economiza ${R(p[2]-m)}</div>`:''}${ls.map(l=>`<a class="of-lj${v[l]===m?' min':''}" href="${url(p,l)}" target="_blank" rel="sponsored noopener"><span>${L[l]}</span><span>${R(v[l])} ›</span></a>`).join('')}<a class="bt" href="${url(p,loja)}" target="_blank" rel="sponsored noopener">Ver ${loja==='ml'?'no':'na'} ${L[loja]} →</a></div></div>
-<h2>Concorrentes</h2>${rivais.length?`<div class="grid">${rivais.map(q=>`<div class="card"><a class="of-ver" href="#${slug(q)}"><div class="foto"><img src="${q[1]}" alt="${rot(q[0])}" width="200" height="200" loading="lazy" decoding="async"></div><b>${q[0]}</b></a><span class="preco">${R(menor(q))}</span><button type="button" class="bt pg-duelo" style="margin-top:auto" data-a="${i}" data-b="${P.indexOf(q)}">Duelar com este</button></div>`).join('')}</div>`:'<p>Ainda não há concorrente nesta categoria. <a href="#ofertas">Ver outras ofertas</a></p>'}`}
+const pl=temSh(PRODUTOS[i])?'sh':loja,sh=pl==='sh',pg=sh&&v.sh?v.sh:m,lp=sh&&v.sh?'sh':loja;
+const nota=!sh?'':lp!=='sh'?`<div class="of-onde">Preço ${noNa(lp)}</div>`:m<pg?`<div class="of-onde">Preço na Shopee. Mais barato ${noNa(loja)}: ${R(m)}</div>`:'<div class="of-onde">Preço na Shopee</div>';
+const lojasPg=sh?`${btShopee(p)}${outrasDe(i,p,v,'sh')}`:`${ls.map(l=>`<a class="of-lj${v[l]===m?' min':''}" href="${rot(url(p,l))}" target="_blank" rel="${relDe(url(p,l))}"><span>${L[l]}</span><span>${R(v[l])} ›</span></a>`).join('')}<a class="bt" href="${rot(url(p,loja))}" target="_blank" rel="sponsored noopener">Ver ${noNa(loja)} →</a>`;
+$('pg').innerHTML=`<p><a href="#ofertas">‹ Todas as ofertas</a></p><div class="card pg-topo"><div class="foto"><img loading="lazy" decoding="async" src="${p[1]}" alt="${rot(p[0])}" width="200" height="200" loading="lazy" decoding="async"></div><div><span class="tag cat">${p[5]}</span><h1>${p[0]}</h1>${antes(p,pg)?`<s>${R(p[2])}</s> `:''}<span class="preco">${R(pg)}</span>${antes(p,pg)?`<div class="of-eco">Você economiza ${R(p[2]-pg)}</div>`:''}${nota}${lojasPg}</div></div>
+<h2>Concorrentes</h2>${rivais.length?`<div class="grid">${rivais.map(q=>`<div class="card"><a class="of-ver" href="#${slug(q)}"><div class="foto"><img src="${q[1]}" alt="${rot(q[0])}" width="200" height="200" loading="lazy" decoding="async"></div><b>${q[0]}</b></a><span class="preco">${R(menor(q))}</span>${lojaPrincipal(P.indexOf(q))==='sh'?`<small>${temSh(PRODUTOS[P.indexOf(q)])?'Menor preço entre as lojas':'Preço na Shopee'}</small>${btShopee(q)}`:''}<button type="button" class="bt pg-duelo" style="margin-top:auto" data-a="${i}" data-b="${P.indexOf(q)}">Duelar com este</button></div>`).join('')}</div>`:'<p>Ainda não há concorrente nesta categoria. <a href="#ofertas">Ver outras ofertas</a></p>'}`}
 $('pg').onclick=e=>{const b=e.target.closest('.pg-duelo');if(!b)return;location.hash='duelos';
 setTimeout(()=>{const t=$('d3play');if(t)t.click();for(const k of ['a','b']){$(k).value=b.dataset[k];$('i'+k).value=P[b.dataset[k]][0]}duelo();if(window.escolheu){window.escolheu('a');window.escolheu('b')}$('ring').scrollIntoView({block:'center'})},100)};
 let menu=null;

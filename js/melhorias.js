@@ -36,7 +36,12 @@ const topo=par?`<h3>Qual levar?</h3><p>${d?`<b>${barato.nome}</b> custa ${R(d)} 
 :a&&b?'<p>Para dizer qual levar, escolha dois produtos diferentes da mesma categoria.</p>':'';
 const G={Celulares:['guia-celulares',['Por quanto tempo o fabricante promete atualizações','Homologação da Anatel','Se é novo ou recondicionado']],Fones:['guia-fones',['Formato e conforto no ouvido','Se tem cancelamento de ruído','Bateria nos fones e com o estojo']]};
 const g=G[tem.categoria]||['guia-descontos',['Medidas e voltagem','Garantia','Se o produto vem com todos os acessórios']];
-const lojas=(x,n)=>x?`<div class="ld"><b>${x.nome}</b><span>${R(pr[n])} na consulta</span>${Object.entries(L).map(([k,nome])=>{const u=(x.links||{})[k]||(x.loja===k&&x.link),busca={ml:'https://lista.mercadolivre.com.br/',sh:'https://shopee.com.br/search?keyword=',am:'https://www.amazon.com.br/s?k='}[k];return `<a class="tag ${k}" target="_blank" rel="sponsored noopener" href="${u||busca+encodeURIComponent(x.nome)}">${u?'Ver no ':'Buscar: '}${nome}</a>`}).join('')}</div>`:`<div class="ld"><span>${vaga(n)}</span></div>`;
+const lojas=(x,n)=>{if(!x)return `<div class="ld"><span>${vaga(n)}</span></div>`;
+const sh=temSh(x),psh=x.loja==='sh'?x.preco:(x.outrasLojas||{}).sh;
+const botoes=(sh?['sh','ml','am']:Object.keys(L)).map(k=>{const u=(x.links||{})[k]||(x.loja===k&&x.link),busca={ml:'https://lista.mercadolivre.com.br/',sh:'https://shopee.com.br/search?keyword=',am:'https://www.amazon.com.br/s?k='}[k],href=u||busca+encodeURIComponent(x.nome),principal=k==='sh'&&(sh||x.loja==='sh');
+const texto=principal?'Ver na Shopee':sh?'Comparar '+noNa(k):(u?'Ver no ':'Buscar: ')+L[k];
+return `<a class="tag ${principal?'bt-sh':k}" target="_blank" rel="${relDe(href)}" href="${rot(href)}">${texto}</a>${principal?seloSh:''}`}).join('');
+return `<div class="ld"><b>${x.nome}</b><span>${sh?(psh?R(psh)+' na Shopee':'Menor preço: '+R(pr[n])):R(pr[n])+' na consulta'}</span>${botoes}</div>`};
 box.innerHTML=`${topo}
 <table><tr><th></th>${s.map((x,n)=>`<th>${x?x.nome:vaga(n)}</th>`).join('')}</tr><tr><th>Preço</th>${s.map((x,n)=>`<td>${x?R(pr[n]):'—'}</td>`).join('')}</tr>${linhas.map(l=>`<tr><th>${l.r}</th><td>${txt(l,0)}</td><td>${txt(l,1)}</td></tr>`).join('')}</table>
 ${s.map(x=>x&&ficha(x)?`<p>Fontes de ${x.nome}: ${ficha(x).fontes.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}</p>`:'').join('')}<small>Dados das fontes citadas e do título de cada anúncio. Confira a ficha técnica, o frete e o vendedor antes de comprar.</small>
