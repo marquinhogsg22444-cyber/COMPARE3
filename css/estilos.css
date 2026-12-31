@@ -336,3 +336,15 @@ h2{font-size:1.65rem;margin:36px 0 14px}
 .of-outras a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-size:.8rem}
 .of-outras a:hover,.of-outras a:focus-visible{border-color:var(--g);background:var(--soft)}
 .of-outras span{color:var(--g);font-size:.75rem}
+
+/* links institucionais, aviso de cookies, espaços de anúncio e produtos usados */
+header .inst{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;width:100%;font-size:.82rem}
+header .inst a{color:var(--mut);text-decoration:none;padding:3px 2px}
+header .inst a:hover,header .inst a[aria-current]{color:var(--g);text-decoration:underline}
+.rod .aviso-cookies{max-width:1140px;margin:24px auto 0;font-size:.85rem}.rod .aviso-cookies a{color:#2436d9}
+.ad-slot:not(:empty){max-width:1100px;margin:16px auto;text-align:center;overflow:hidden}
+tr[hidden]{display:none!important}
+.tag.usado{background:#fff0c2;color:#6b4a00;margin-left:6px;white-space:nowrap;font-size:.72rem;vertical-align:middle}
+.guia-texto{scroll-margin-top:150px}
+
+#ring{overflow-x:clip}
