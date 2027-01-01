@@ -7,7 +7,7 @@ s.forEach(p=>{const c=document.createElement('div');c.className='card';const lin
 c.innerHTML=`<h3>${p.nome}</h3><p class="h">Histórico de preços: ainda estamos juntando os registros.</p><label>Avise-me quando custar até (R$) <input name="valor" type="number" min="1"></label><label>Seu e-mail <input name="email" type="email"></label><button type="button" class="bt">Criar alerta</button><small>Usamos seu e-mail só para este aviso. <a href="/privacidade">Privacidade</a></small><p role="status"></p>`;box.append(c);
 const [v,e]=c.querySelectorAll('input'),st=c.querySelector('[role=status]');
 c.querySelector('button').onclick=async()=>{if(!v.value||!e.value||!e.checkValidity()){st.textContent='Preencha o valor e um e-mail válido.';return}
-try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alerta-preco',produto:p.nome,valor:v.value,email:e.value})});
+try{const r=await fetch('https://formspree.io/f/mbgybngo',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'alerta-preco',produto:p.nome,valor:v.value,email:e.value})});
 st.textContent=r.ok?'Alerta criado.':'Não foi possível criar o alerta. Tente de novo mais tarde.'}catch{st.textContent='Sem conexão. Tente de novo.'}};
 const id=(link.match(/MLB-?\d+/)||[])[0];if(id)fetch('/.netlify/functions/historico?id='+id.replace('-','')).then(r=>r.json()).then(h=>{if(h.length<2)return;const n=h.map(x=>x[1]),mn=Math.min(...n),mx=Math.max(...n);
 const pts=n.map((y,i)=>`${i*300/(n.length-1)},${mx===mn?30:55-(y-mn)/(mx-mn)*50}`).join(' ');
